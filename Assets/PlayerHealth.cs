@@ -3,9 +3,12 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int hp = 5;                 // 玩家血量
-    public float invincibleTime = 0.8f; // 受傷後的無敵時間（秒）
+    public int maxHp = 5;                // 最大血量
+    public int hp = 5;                   // 目前血量
+    public float invincibleTime = 0.8f;  // 受傷後的無敵時間
+    public Transform hpBarFill;          // 綠色血條
 
+    private float originalBarScaleX;
     private bool isInvincible = false;
     private SpriteRenderer sr;
     private Color originalColor;
@@ -14,19 +17,26 @@ public class PlayerHealth : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         originalColor = sr.color;
+        hp = maxHp;
+
+        if (hpBarFill != null)
+        {
+            originalBarScaleX = hpBarFill.localScale.x;
+        }
+        UpdateHealthBar();
     }
 
     public void TakeDamage(int damage)
     {
-        if (isInvincible) return; // 無敵中就不扣血
+        if (isInvincible) return;
 
         hp -= damage;
-        Debug.Log("玩家受傷！剩餘血量：" + hp);
+        UpdateHealthBar();
 
         if (hp <= 0)
         {
             Debug.Log("遊戲結束！");
-            gameObject.SetActive(false); // 血量歸零先讓角色消失
+            gameObject.SetActive(false);
         }
         else
         {
@@ -34,10 +44,19 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    void UpdateHealthBar()
+    {
+        if (hpBarFill == null) return;
+
+        float ratio = Mathf.Clamp01((float)hp / maxHp);
+        Vector3 s = hpBarFill.localScale;
+        hpBarFill.localScale = new Vector3(originalBarScaleX * ratio, s.y, s.z);
+    }
+
     IEnumerator HurtRoutine()
     {
         isInvincible = true;
-        sr.color = Color.red; // 閃紅一下提示受傷
+        sr.color = Color.red;
         yield return new WaitForSeconds(0.15f);
         sr.color = originalColor;
 

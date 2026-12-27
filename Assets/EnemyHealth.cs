@@ -3,24 +3,34 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public int hp = 3; // 血量（打 3 下就爆）
+    public int maxHp = 3;          // 最大血量
+    public int hp = 3;             // 目前血量
+    public Transform hpBarFill;    // 敵人血條
+
+    private float originalBarScaleX;
     private SpriteRenderer sr;
     private Color originalColor;
 
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-        originalColor = sr.color; // 記住原本的顏色
+        originalColor = sr.color;
+        hp = maxHp;
+
+        if (hpBarFill != null)
+        {
+            originalBarScaleX = hpBarFill.localScale.x;
+        }
+        UpdateHealthBar();
     }
 
-    // 有東西穿過這個敵人的 Trigger 區域時，Unity 會自動呼叫這裡
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Petal"))
         {
             hp -= 1;
+            UpdateHealthBar();
 
-            // 通知撞到自己的那片花瓣進入冷卻重生
             Petal petal = other.GetComponent<Petal>();
             if (petal != null)
             {
@@ -36,7 +46,6 @@ public class EnemyHealth : MonoBehaviour
                 StartCoroutine(FlashWhite());
             }
         }
-
         else if (other.CompareTag("Player"))
         {
             PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
@@ -45,6 +54,15 @@ public class EnemyHealth : MonoBehaviour
                 playerHealth.TakeDamage(1);
             }
         }
+    }
+
+    void UpdateHealthBar()
+    {
+        if (hpBarFill == null) return;
+
+        float ratio = Mathf.Clamp01((float)hp / maxHp);
+        Vector3 s = hpBarFill.localScale;
+        hpBarFill.localScale = new Vector3(originalBarScaleX * ratio, s.y, s.z);
     }
 
     IEnumerator FlashWhite()

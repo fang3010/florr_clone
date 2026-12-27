@@ -36,4 +36,32 @@ public class PetalOrbit : MonoBehaviour
             );
         }
     }
+
+    public void AddPetal()
+    {
+        if (transform.childCount == 0) return;
+
+        // 直接複製第一片花瓣到 PetalRing 底下
+        GameObject newPetal = Instantiate(transform.GetChild(0).gameObject, transform);
+
+        // 確保新花瓣是顯示中且可碰撞的（避免剛好複製到冷卻中隱形的那片）
+        SpriteRenderer sr = newPetal.GetComponent<SpriteRenderer>();
+        Collider2D col = newPetal.GetComponent<Collider2D>();
+        if (sr != null) sr.enabled = true;
+        if (col != null) col.enabled = true;
+
+        ArrangePetals();
+    }
+
+    void ArrangePetals()
+    {
+        int count = transform.childCount;
+        for (int i = 0; i < count; i++)
+        {
+            // 把 360 度平均分給所有花瓣
+            float angle = i * (360f / count) * Mathf.Deg2Rad;
+            Vector3 dir = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+            transform.GetChild(i).localPosition = dir * normalRadius;
+        }
+    }
 }

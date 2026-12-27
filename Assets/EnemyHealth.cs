@@ -39,6 +39,10 @@ public class EnemyHealth : MonoBehaviour
 
             if (hp <= 0)
             {
+                if (GameManager.instance != null)
+                {
+                    GameManager.instance.AddScore(1);
+                }
                 Destroy(gameObject);
             }
             else

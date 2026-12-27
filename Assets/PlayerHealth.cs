@@ -1,12 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
+
+
 public class PlayerHealth : MonoBehaviour
 {
     public int maxHp = 5;                // 最大血量
     public int hp = 5;                   // 目前血量
     public float invincibleTime = 0.8f;  // 受傷後的無敵時間
     public Transform hpBarFill;          // 綠色血條
+    public GameManager gameManager;      // ← 移到這裡！（在 class 的大括號裡面）
 
     private float originalBarScaleX;
     private bool isInvincible = false;
@@ -35,7 +38,9 @@ public class PlayerHealth : MonoBehaviour
 
         if (hp <= 0)
         {
-            Debug.Log("遊戲結束！");
+            if (gameManager != null)
+                gameManager.ShowGameOver();
+
             gameObject.SetActive(false);
         }
         else

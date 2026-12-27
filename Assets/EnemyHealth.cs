@@ -36,6 +36,15 @@ public class EnemyHealth : MonoBehaviour
                 StartCoroutine(FlashWhite());
             }
         }
+
+        else if (other.CompareTag("Player"))
+        {
+            PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(1);
+            }
+        }
     }
 
     IEnumerator FlashWhite()

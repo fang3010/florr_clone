@@ -7,6 +7,8 @@ public class EnemyHealth : MonoBehaviour
     public int hp = 3;             // 目前血量
     public Transform hpBarFill;    // 敵人血條
 
+    public int scoreValue = 1; // 打爆這隻給幾分與經驗值
+
     private float originalBarScaleX;
     private SpriteRenderer sr;
     private Color originalColor;
@@ -41,7 +43,7 @@ public class EnemyHealth : MonoBehaviour
             {
                 if (GameManager.instance != null)
                 {
-                    GameManager.instance.AddScore(1);
+                    GameManager.instance.AddScore(scoreValue);
                 }
                 Destroy(gameObject);
             }

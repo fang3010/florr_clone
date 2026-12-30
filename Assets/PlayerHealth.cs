@@ -49,6 +49,14 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+
+    public void Heal(int amount)
+    {
+        // 補血但不會超過 maxHp
+        hp = Mathf.Min(hp + amount, maxHp);
+        UpdateHealthBar();
+    }
+
     void UpdateHealthBar()
     {
         if (hpBarFill == null) return;

@@ -157,6 +157,8 @@ MonoBehaviour:
   hp: 3
   hpBarFill: {fileID: 8661743907039524635}
   scoreValue: 3
+  healOrbPrefab: {fileID: 3049341815528791551, guid: 97191f2f4222892488e9dbaa258e4ee7, type: 3}
+  dropChance: 0.3
 --- !u!114 &-5610557678686505947
 MonoBehaviour:
   m_ObjectHideFlags: 0
